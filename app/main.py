@@ -19,7 +19,10 @@ class AtualizarTarefa(BaseModel):
 def health():
     return {"status": "ok"}
 
-
+@app.get("/tarefas")
+def listar_tarefas():
+    return list(tarefas.values())
+    
 @app.post("/tarefas", status_code=201)
 def criar_tarefa(dados: NovaTarefa):
     id_tarefa = len(tarefas) + 1
