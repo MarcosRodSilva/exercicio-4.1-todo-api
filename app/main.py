@@ -35,3 +35,18 @@ def consultar_tarefa(id_tarefa: int):
         raise HTTPException(status_code=404, detail="Tarefa não encontrada")
 
     return tarefas[id_tarefa]
+
+    class AtualizarTarefa(BaseModel):
+    titulo: str
+    concluida: bool
+
+
+@app.put("/tarefas/{id_tarefa}")
+def atualizar_tarefa(id_tarefa: int, dados: AtualizarTarefa):
+    if id_tarefa not in tarefas:
+        raise HTTPException(status_code=404, detail="Tarefa não encontrada")
+
+    tarefas[id_tarefa]["titulo"] = dados.titulo
+    tarefas[id_tarefa]["concluida"] = dados.concluida
+
+    return tarefas[id_tarefa]
