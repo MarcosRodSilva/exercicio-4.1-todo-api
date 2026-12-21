@@ -10,6 +10,11 @@ class NovaTarefa(BaseModel):
     titulo: str
 
 
+class AtualizarTarefa(BaseModel):
+    titulo: str
+    concluida: bool
+
+
 @app.get("/health")
 def health():
     return {"status": "ok"}
@@ -35,10 +40,6 @@ def consultar_tarefa(id_tarefa: int):
         raise HTTPException(status_code=404, detail="Tarefa não encontrada")
 
     return tarefas[id_tarefa]
-
-    class AtualizarTarefa(BaseModel):
-    titulo: str
-    concluida: bool
 
 
 @app.put("/tarefas/{id_tarefa}")
